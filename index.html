@@ -262,6 +262,10 @@ span.l{display:block;font:700 14px var(--head);color:var(--dark-purple);margin-b
 .band h2{font:800 clamp(30px,5vw,48px) var(--head);margin-bottom:10px}
 .band p{font-size:18px;max-width:40em}
 .rads{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 14px}
+.rads3{grid-template-columns:1fr 1fr 1fr}
+#mk.stages{grid-template-columns:repeat(4,1fr)}
+.stage .flag{display:grid;place-items:center;aspect-ratio:4/3;border-radius:var(--r-img);background:var(--cream);margin:0 0 10px;font-size:40px;line-height:1}
+@media(max-width:600px){.stage .flag{width:38px;height:38px;aspect-ratio:1;margin:0;font-size:22px}}
 .rad{display:flex;gap:12px;align-items:flex-start;background:var(--white);border:3px solid transparent;border-radius:18px;padding:14px;cursor:pointer}
 .rad input{width:22px;height:22px;margin-top:2px;flex:none;accent-color:var(--pink)}
 .rad b{display:block;font:700 15px var(--head);color:var(--dark-purple)}
@@ -601,7 +605,7 @@ footer{padding:22px 0}
     <div>
       <div class="eyebrow">Introducing WOOP&rsquo;s</div>
       <h1>Little Wins</h1>
-      <p class="lines">The first-ever Action Marketplace for moms.</p>
+      <p class="lines">The First-ever Action Marketplace for Brands and Moms.</p>
       <p class="hsub">Marketplaces today sell products or audiences. WOOP&rsquo;s Little Wins is where moms offer actions, and brands buy them &mdash; pay only for what gets done.</p>
       <a class="btn light" href="#step1" data-go="step1">Build your campaign</a>
     </div>
@@ -611,20 +615,24 @@ footer{padding:22px 0}
 
 <section class="s white-bg" id="step1">
     <div class="wrap">
-      <div class="sh"><div class="num">1</div><h2 class="t">Pick your target audience</h2></div>
+      <div class="sh"><div class="num">1</div><h2 class="t">Pick your ideal consumer profile</h2></div>
       <span class="l" id="ls-l">Lifestage</span>
       <span class="hint">Select all the relevant lifestages for your campaign.</span>
       <div class="stages" id="b-stages"></div>
-      <span class="l" id="mk-l" style="display:block;margin-top:22px">Country</span>
-      <span class="hint">Select the country for your campaign.</span>
-      <div class="chips" id="mk" role="group" aria-labelledby="mk-l"></div>
     </div>
   </section>
 
-  
-  <section class="s cream" id="actions-sec">
+  <section class="s cream" id="country-sec">
     <div class="wrap">
-      <div class="sh"><div class="num">2</div><h2 class="t" id="step2">Pick your actions</h2></div>
+      <div class="sh"><div class="num">2</div><h2 class="t">Pick your country</h2></div>
+      <span class="hint">Select the country for your campaign.</span>
+      <div class="stages countries" id="mk" role="group" aria-label="Country"></div>
+    </div>
+  </section>
+
+  <section class="s white-bg" id="actions-sec">
+    <div class="wrap">
+      <div class="sh"><div class="num">3</div><h2 class="t" id="step2">Pick all actions your brand needs</h2></div>
       <div class="fbar" id="tabs" role="group" aria-label="Filter actions"></div>
       <div class="opts" id="b-actions"></div>
       <details class="cust" id="cust">
@@ -641,9 +649,47 @@ footer{padding:22px 0}
     </div>
   </section>
 
+<section class="s cream" id="timing-sec">
+    <div class="wrap">
+      <div class="sh"><div class="num">4</div><h2 class="t">Choose your campaign timing and duration</h2></div>
+      <div class="card f">
+        <div class="bgrid">
+          <div>
+            <label class="l">When would you like to launch this?</label>
+            <div class="rads rads3" id="timing-mode" role="radiogroup" aria-label="When would you like to launch this?">
+              <label class="rad" id="tm-now"><input type="radio" name="tmode" value="now"><span><b>Right away</b></span></label>
+              <label class="rad" id="tm-undecided"><input type="radio" name="tmode" value="undecided"><span><b>Haven&rsquo;t decided</b></span></label>
+              <label class="rad" id="tm-scheduled"><input type="radio" name="tmode" value="scheduled"><span><b>Start Later</b></span></label>
+            </div>
+            <div id="tm-month-wrap" hidden style="margin-top:10px">
+              <div class="bgrid">
+                <div>
+                  <label class="l" for="tm-month">Month</label>
+                  <select id="tm-month">
+                    <option value="Jan">January</option><option value="Feb">February</option><option value="Mar">March</option><option value="Apr">April</option><option value="May">May</option><option value="Jun">June</option><option value="Jul">July</option><option value="Aug">August</option><option value="Sep">September</option><option value="Oct">October</option><option value="Nov">November</option><option value="Dec">December</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="l" for="tm-year">Year</label>
+                  <select id="tm-year"><option>2026</option><option>2027</option><option>2028</option></select>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div id="bm-dur">
+            <label class="l" for="dur">Duration (months)</label>
+            <input id="dur" type="number" min="1" step="1" inputmode="numeric" placeholder="e.g. 3" style="width:100%;max-width:200px">
+            <label class="chk nocap"><input type="checkbox" id="nodur"> <span>No cap <i>(Always on)</i></span></label>
+            <div class="err" id="dur-err" hidden>Enter 1 or more.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
 <section class="s" id="price">
     <div class="wrap">
-      <div class="sh"><div class="num">3</div><h2 class="t">Decide your price and scale</h2></div>
+      <div class="sh"><div class="num">5</div><h2 class="t">Decide your price and scale</h2></div>
       <span class="hint">How much are you willing to pay each mom for this action, and how many do you want?</span>
       <div class="build">
         <div class="card f">
@@ -655,19 +701,14 @@ footer{padding:22px 0}
           </div>
           <div id="p-rows"></div>
           <div>
-                        <div class="bgrid" role="group" aria-label="Budget and duration">
+                        <div class="bgrid" style="grid-template-columns:1fr" role="group" aria-label="Budget">
               <div id="bm-cap">
                 <label class="l" for="cap">Spend cap</label>
+                <span class="hint" style="display:block;margin:-6px 0 8px">Have a budget you don&rsquo;t want us to cross?</span>
                 <div class="money"><span class="cu">USD</span><input id="cap" type="number" min="1" step="any" inputmode="decimal" placeholder="e.g. 1000"></div>
-                <label class="chk nocap"><input type="checkbox" id="nocap"> <span>No cap</span></label>
+                <label class="chk nocap"><input type="checkbox" id="nocap"> <span>No cap <i>(Always on)</i></span></label>
                 <div class="err" id="cap-err" hidden>Enter 1 or more.</div>
                 <div class="cnote" id="cap-note" hidden></div>
-              </div>
-              <div id="bm-dur">
-                <label class="l" for="dur">Months</label>
-                <input id="dur" type="number" min="1" step="1" inputmode="numeric" placeholder="e.g. 3" style="width:100%">
-                <label class="chk nocap"><input type="checkbox" id="nodur"> <span>No cap</span></label>
-                <div class="err" id="dur-err" hidden>Enter 1 or more.</div>
               </div>
             </div>
           </div>
@@ -689,26 +730,26 @@ footer{padding:22px 0}
     </div>
   </section>
 
-  <section class="s" id="needs-sec" hidden>
+  <section class="s" id="needs-sec">
     <div class="wrap">
-      <div class="sh"><div class="num">4</div><h2 class="t">Share what we need</h2></div>
+      <div class="sh"><div class="num">6</div><h2 class="t">Share more details (optional)</h2></div>
       <div class="card needs-card on-later" id="needs">
         <div class="rads" role="radiogroup" aria-label="When will you share these?">
-          <label class="rad" id="nd-now"><input type="radio" name="nmode" value="now"><span><b>Add links and brief details</b></span></label>
-          <label class="rad" id="nd-later"><input type="radio" name="nmode" value="later"><span><b>I will share content and links later</b></span></label>
+          <label class="rad" id="nd-now"><input type="radio" name="nmode" value="now"><span><b>Add links and content details now</b><small>Moves things along faster.</small></span></label>
+          <label class="rad" id="nd-later"><input type="radio" name="nmode" value="later"><span><b>Share content and links later</b><small>No worries, we understand.</small></span></label>
         </div>
         <div id="needs-later" class="needs-later"><span class="tk" aria-hidden="true">&#10003;</span> No problem. Nothing to add now. We will ask for these when we contact you.</div>
         <div id="needs-body" hidden>
                     <div id="needs-list"></div>
-          <button type="button" class="btn grad" id="needs-go" style="margin-top:14px">Continue</button>
                   </div>
+        <button type="button" class="btn pop" id="needs-go" style="margin-top:18px">Send my Actions to Moms</button>
       </div>
     </div>
   </section>
 
   <section class="s cream" id="campaign" hidden>
     <div class="wrap">
-      <div class="sh"><div class="num">5</div><h2 class="t">Add your details</h2></div>
+      <div class="sh"><div class="num">7</div><h2 class="t">Add your details</h2></div>
       <div class="build one">
         <form class="card" id="lead" novalidate>
           <div class="fgrid">
@@ -720,12 +761,11 @@ footer{padding:22px 0}
             <div><label class="l" for="f-company">Company name *</label><input id="f-company" name="company" autocomplete="organization" required></div>
             <div class="full"><label class="l" for="f-notes">Anything else we should know?</label><textarea id="f-notes" name="notes" style="min-height:90px"></textarea></div>
             <div aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
-            <div class="full"><label class="chk"><input type="checkbox" id="f-ok"> <span>It is OK for WOOP to contact me about this brief. *</span></label></div>
-            <div class="full"><label class="chk"><input type="checkbox" id="f-serious"> <span id="f-serious-t"></span></label></div>
+            <div class="full"><label class="chk"><input type="checkbox" id="f-ok"> <span>I give my consent to WOOP contacting me about this brief if need be. *</span></label></div>
             <div class="full"><p class="tnote">Please read our <a href="#terms-sec" data-go="terms-sec">Terms and conditions</a>. Need help? <button type="button" class="tlink" data-help>Write to us</button></p></div>
           </div>
           <div class="submitbox">
-            <span>We reply within 3 working days.</span>
+            <span>We reply within 2 working days.</span>
             <button class="btn pop big" id="send" type="submit">Send my Actions to Moms</button>
           </div>
           <div class="status" id="status" role="status" tabindex="-1"></div>
@@ -751,7 +791,7 @@ footer{padding:22px 0}
 <section class="ctaband" id="final-cta">
   <div class="wrap">
     <h2 class="t">Ready to launch your campaign?</h2>
-    <p>Build your brief in minutes. We reply within 3 working days.</p>
+    <p>Build your brief in minutes. We reply within 2 working days.</p>
     <button type="button" class="btn pop big" id="cta-bottom">Send my Actions to Moms</button>
   </div>
 </section>
@@ -768,7 +808,7 @@ footer{padding:22px 0}
   <div class="mbox thx" role="dialog" aria-modal="true" aria-labelledby="hp-h">
     <button class="mx" type="button" id="hp-close" aria-label="Close"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg></button>
     <h3 id="hp-h">Need help?</h3>
-    <p class="thx-lead">Write to us and we will get back to you within 3 working days.</p>
+    <p class="thx-lead">Write to us and we will get back to you within 2 working days.</p>
     <p class="hp-mail"><a href="mailto:growth@woop.world"><b id="hp-email">growth@woop.world</b></a></p>
     <button type="button" class="btn grad" id="hp-copy">Copy email</button>
     <div class="status" id="hp-msg" role="status"></div>
@@ -780,7 +820,7 @@ footer{padding:22px 0}
     <button class="mx" type="button" id="th-close" aria-label="Close"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg></button>
     <div class="thx-tick" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 30 30"><path d="M7 15.5l5.5 5.5L23 10" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div>
     <h3 id="th-h">Thank you.</h3>
-    <p class="thx-lead" id="th-p1">Your campaign brief is with the WOOP team. We will get back to you within 3 working days.</p>
+    <p class="thx-lead" id="th-p1">Your campaign brief is with the WOOP team. We will get back to you within 2 working days.</p>
     <dl class="thx-recap" id="th-recap"></dl>
     <p class="thx-foot">Questions? Write to <a href="mailto:growth@woop.world"><b>growth@woop.world</b></a><br>Learn more about WOOP <a href="https://corporate.woop.world" target="_blank" rel="noopener"><b>here</b></a>.</p>
   </div>
@@ -896,7 +936,21 @@ var MKT_ORDER=['India','Indonesia','Malaysia','Philippines','Singapore','Thailan
 var START_MKT={video:[0.0113,0.0122,0.0209,0.0152,0.0522,0.017,0.01],edu:[0.0113,0.0122,0.0209,0.0152,0.0522,0.017,0.01],quiz:[0.0526,0.0526,0.0579,0.0526,0.1,0.0526,0.0526],ins:[0.0526,0.0526,0.0579,0.0526,0.1,0.0526,0.0526],lead:[2.5279,2.2751,6.9517,3.539,22.7509,5.0558,1.8959],reg:[1.1321,1.0189,3.1134,1.585,10.1893,2.2643,0.8491],app:[0.1,0.1077,0.1846,0.1346,0.4615,0.15,0.0808],wa:[0.0193,0.0174,0.0532,0.0271,0.174,0.0387,0.0145],sample:[0.5263,0.5263,0.5789,0.5263,1,0.5263,0.5263],sv:[1.5789,1.5789,1.7368,1.5789,3,1.5789,1.5789],attr:[0.0526,0.0526,0.0579,0.0526,0.1,0.0526,0.0526],ca:[2.5279,2.2751,6.9517,3.539,22.7509,5.0558,1.8959],skin:[1.1321,1.0189,3.1134,1.585,10.1893,2.2643,0.8491],aipic:[1.1321,1.0189,3.1134,1.585,10.1893,2.2643,0.8491],ev:[1.1321,1.0189,3.1134,1.585,10.1893,2.2643,0.8491],rate:[0.01,0.01,0.01,0.01,0.01,0.01,0.01],wrev:[2.6316,2.6316,2.8947,2.6316,5,2.6316,2.6316],gmap:[2.6316,2.6316,2.8947,2.6316,5,2.6316,2.6316],ecom:[2.6316,2.6316,2.8947,2.6316,5,2.6316,2.6316],upv:[14.2045,30.303,85.2273,43.1034,96.1538,75.7576,19.2308],upp:[5.6818,12.1212,34.0909,17.2414,38.4615,30.303,7.6923],ups:[2.6316,2.6316,2.8947,2.6316,5,2.6316,2.6316],wac:[0.0193,0.0174,0.0532,0.0271,0.174,0.0387,0.0145],fbgc:[0.0193,0.0174,0.0532,0.0271,0.174,0.0387,0.0145],rq:[1.5789,1.5789,1.7368,1.5789,3,1.5789,1.5789],ign:[5.6818,12.1212,34.0909,17.2414,38.4615,30.303,7.6923],fbn:[7.1023,15.1515,42.6136,21.5517,48.0769,37.8788,9.6154],xp:[5.6818,12.1212,34.0909,17.2414,38.4615,30.303,7.6923],rds:[5.6818,12.1212,34.0909,17.2414,38.4615,30.303,7.6923],ans:[1.5789,1.5789,1.7368,1.5789,3,1.5789,1.5789],ig:[0.1487,0.1338,0.4089,0.2082,1.3383,0.2974,0.1115],fbg:[0.1487,0.1338,0.4089,0.2082,1.3383,0.2974,0.1115],yts:[0.1487,0.1338,0.4089,0.2082,1.3383,0.2974,0.1115],xf:[0.1487,0.1338,0.4089,0.2082,1.3383,0.2974,0.1115],ttf:[0.1487,0.1338,0.4089,0.2082,1.3383,0.2974,0.1115],dsc:[0.1487,0.1338,0.4089,0.2082,1.3383,0.2974,0.1115],igp:[0.01,0.01,0.01,0.01,0.01,0.01,0.01],fbp:[0.0193,0.0174,0.0532,0.0271,0.174,0.0387,0.0145],fbv:[0.0193,0.0174,0.0532,0.0271,0.174,0.0387,0.0145],ttw:[0.0113,0.0122,0.0209,0.0152,0.0522,0.017,0.01],ytv:[0.0113,0.0122,0.0209,0.0152,0.0522,0.017,0.01],cmt:[0.0193,0.0174,0.0532,0.0271,0.174,0.0387,0.0145],rdv:[0.0113,0.0122,0.0209,0.0152,0.0522,0.017,0.01],fbc:[0.01,0.01,0.01,0.01,0.01,0.01,0.01]};
 var FX={USD:1,INR:88,IDR:16500,PHP:58,MYR:4.4,SGD:1.3,THB:33,VND:26000};
 function niceNum(v){if(v>=1000)return Math.round(v/100)*100;if(v>=100)return Math.round(v/10)*10;if(v>=10)return Math.round(v);return Math.max(0.01,Math.round(v*100)/100)}
-function startPrice(id,cur){var r=START_MKT[id],m=(typeof st!=='undefined'&&st.b&&st.b.market)?st.b.market:'';if(!r||!m)return '';return String(niceNum(r[MKT_ORDER.indexOf(m)]*(FX[cur]||1)))}
+/* LIVE_PRICES is filled from the pricing Google Sheet (via the Apps Script feed, see loadLivePrices at the end).
+   Shape: {prices:{India:{lead:222.46,...},...}, fx:{INR:67.69,IDR:12692.3,MYR:3.38,PHP:44.6,SGD:1,USD:0.769}}
+   fx = units of that currency per 1 SGD. If it has not loaded (or fails), START_MKT and FX above are used. */
+var LIVE_PRICES=null;
+var COUNTRY_CUR_LIVE={India:'INR',Indonesia:'IDR',Malaysia:'MYR',Philippines:'PHP'};
+function livePrice(id,m,cur){
+  var L=LIVE_PRICES;if(!L||!L.prices||!L.fx)return null;
+  var row=L.prices[m],local=row&&row[id],cc=COUNTRY_CUR_LIVE[m];
+  if(!(local>0)||!cc)return null;
+  if(cur===cc)return String(local);                       /* the sheet's own local price, as typed */
+  var fc=L.fx[cc],ft=L.fx[cur];
+  if(!(fc>0)||!(ft>0))return null;
+  return String(niceNum(local/fc*ft));                    /* local to SGD to the chosen currency */
+}
+function startPrice(id,cur){var r=START_MKT[id],m=(typeof st!=='undefined'&&st.b&&st.b.market)?st.b.market:'';if(!m)return '';var lp=livePrice(id,m,cur);if(lp!==null)return lp;if(!r)return '';return String(niceNum(r[MKT_ORDER.indexOf(m)]*(FX[cur]||1)))}
 function addCustom(){
   var i=document.getElementById('cust-name'),d=document.getElementById('cust-desc'),m=document.getElementById('cust-msg');
   var v=i.value.trim().replace(/\s+/g,' ').slice(0,60),t=d.value.trim().replace(/\s+/g,' ').slice(0,200);
@@ -956,7 +1010,7 @@ var CLIENTS=[
 (function(){
   document.addEventListener('click',function(e){
     var g=e.target.closest('[data-go]');
-    if(g&&g.getAttribute('data-go')==='submit'){e.preventDefault();var cs=document.getElementById('campaign');if(!cs.hidden){cs.scrollIntoView();var sb=document.getElementById('send');if(sb)sb.focus({preventScroll:true})}else{document.getElementById('step1').scrollIntoView();var gt=document.getElementById('gate');if(gt)gt.textContent='Build your campaign first (steps 1 to 3), then press Send my Actions to Moms.'}return}
+    if(g&&g.getAttribute('data-go')==='submit'){e.preventDefault();var cs=document.getElementById('campaign');if(!cs.hidden){cs.scrollIntoView();var sb=document.getElementById('send');if(sb)sb.focus({preventScroll:true})}else{document.getElementById('step1').scrollIntoView();var gt=document.getElementById('gate');if(gt)gt.textContent='Complete your audience, country, actions and price first, then press Send my Actions to Moms.'}return}
     if(g){e.preventDefault();var el=document.getElementById(g.getAttribute('data-go'));if(el){if(el.id==='terms-sec'){openTerms();return}if(el.id==='help-sec'){openHelp();return}el.scrollIntoView({behavior:'smooth',block:'start'})}}
   });
 })();
@@ -964,7 +1018,6 @@ var CLIENTS=[
 /* ---------- builder ---------- */
 var INV={USD:'USD 3,300',INR:'Rs. 300,000',IDR:'IDR 57 million',PHP:'PHP 190,000',MYR:'MYR 14,000',SGD:'SGD 4,300'};
 function invText(){var c=$('#cur').value;return INV[c]||INV.INR}
-function renderInv(){$('#f-serious-t').textContent='If I am happy with the first results, I am open to investing at least '+invText()+' over 12 months. *'}
 // Submit my campaign brief POSTs the brief to LEAD_ENDPOINT, which must email it to LEAD_EMAIL (see the tech brief).
 // With no endpoint set (preview only), the page opens a pre-filled email to LEAD_EMAIL instead.
 var LEAD_ENDPOINT='https://script.google.com/macros/s/AKfycbyjGYix4WQUHdKCRo2nUDt9CedRAreZ0luq8ipN0_8A3zQXwCoIaVHlIfjcalr1DtBP/exec', LEAD_EMAIL='growth@woop.world', LEAD_CONTENT_TYPE='text/plain;charset=utf-8';
@@ -1028,9 +1081,10 @@ function renderRows(){
   });
   $('#p-rows').innerHTML=h;
 }
+var FLAG={India:'\uD83C\uDDEE\uD83C\uDDF3',Indonesia:'\uD83C\uDDEE\uD83C\uDDE9',Malaysia:'\uD83C\uDDF2\uD83C\uDDFE',Philippines:'\uD83C\uDDF5\uD83C\uDDED'};
 function renderMarkets(){
   var m='';
-  MARKETS.forEach(function(k){m+='<button type="button" class="chip" data-m="'+k+'" aria-pressed="'+(st.b.market===k)+'">'+k+'</button>'});
+  MARKETS.forEach(function(k){m+='<button type="button" class="stage" data-m="'+k+'" aria-pressed="'+(st.b.market===k)+'"><span class="tick">Selected</span><span class="flag" aria-hidden="true">'+(FLAG[k]||'')+'</span><b>'+k+'</b></button>'});
   $('#mk').innerHTML=m;
 }
 function num(v,d){var n=parseFloat(v);return isFinite(n)&&n>=0?n:d}
@@ -1049,7 +1103,6 @@ function calc(){
   return {cur:cur,ss:ss,ms:ms,lines:lines,total:total,missing:missing,camps:ss.length*ms.length,nocap:$('#nocap').checked,nodur:$('#nodur').checked,cap:(isFinite(cap)?cap:0),dur:(isFinite(dur)?Math.floor(dur):0)};
 }
 function renderSummary(){
-  renderInv();
   var c=calc();
   $('#s-camp').textContent=c.camps?((st.b.stages.any?'Any mom/woman':c.ss.length+' lifestage'+(c.ss.length>1?'s':''))+' in '+c.ms[0]):'Pick a lifestage and country';
   $('#s-acts').textContent=c.lines.length;
@@ -1063,12 +1116,13 @@ function renderSummary(){
     '2. Actions and 3. desired price per completed action ('+c.cur+'):'];
   if(!c.lines.length)L.push('   (none ticked)');
   c.lines.forEach(function(l){L.push('   - '+l.name+': '+(l.p>0?'desired price '+c.cur+' '+fmt(l.p):'desired price to be entered')+', about '+fmt(l.v)+' completed actions')});
-  L.push('','Campaigns: '+c.camps,'Upfront cost: '+c.cur+' 0','Estimated spend at our desired prices: '+c.cur+' '+fmt(c.total),'Budget: '+(c.nocap?'no budget cap':(c.cap>=1?'cap at '+c.cur+' '+fmt(c.cap)+' (do not spend more)':'cap amount to be entered')),'Duration: '+(c.nodur?'no duration cap':(c.dur>=1?c.dur+' month'+(c.dur===1?'':'s'):'duration to be entered')));
+  var tm=st.b.timing||{},tmTxt=(tm.mode==='now'?'Right away':(tm.mode==='scheduled'?'Starting '+(tm.month||'(month?)')+' '+(tm.year||''):(tm.mode==='undecided'?'Haven’t decided yet':'(not picked)')));
+  L.push('','Campaigns: '+c.camps,'Upfront cost: '+c.cur+' 0','Estimated spend at our desired prices: '+c.cur+' '+fmt(c.total),'Budget: '+(c.nocap?'no budget cap':(c.cap>=1?'cap at '+c.cur+' '+fmt(c.cap)+' (do not spend more)':'cap amount to be entered')),'Launch timing: '+tmTxt,'Duration: '+(c.nodur?'no duration cap':(c.dur>=1?c.dur+' month'+(c.dur===1?'':'s'):'duration to be entered')));
   if(c.lines.length){
     L.push('','What we need from you ('+(st.needs.mode==='now'?'shared now':'we will send these later')+'):');
     c.lines.forEach(function(l){var a=A(l.id),v=(st.needs.vals[l.id]||'').trim();L.push('   - '+a.name+': '+a.need+(st.needs.mode==='now'?' '+(v?'Shared: '+v:'(to be sent)'):''))});
   }
-  L.push('','Confirmations: '+($('#f-serious').checked?'open to investing at least '+invText()+' over 12 months, if happy with the first results':'investment intent not yet confirmed'));
+  L.push('','Confirmations: contact consent given: '+($('#f-ok').checked?'yes':'no'));
   L.push('','We pay only for each action completed by our target audience. Desired prices are not a commitment. Final pricing to be agreed with WOOP.');
   var base=L.join('\n');
   var f=$('#lead'),g=function(n){return (f.elements[n].value||'').trim()};
@@ -1088,8 +1142,11 @@ function campaignData(){
     upfrontCost:0,
     budgetCap:c.nocap?null:c.cap,noBudgetCap:c.nocap,
     durationMonths:c.nodur?null:c.dur,noDurationCap:c.nodur,
+    launchTiming:(st.b.timing&&st.b.timing.mode)||'',
+    launchStartMonth:(st.b.timing&&st.b.timing.mode==='scheduled')?st.b.timing.month:'',
+    launchStartYear:(st.b.timing&&st.b.timing.mode==='scheduled')?st.b.timing.year:'',
     needsMode:st.needs.mode||'later',
-    confirmations:{openToInvestingMinimum12Months:$('#f-serious').checked,minimumInvestmentInr:300000,minimumInvestmentShown:invText(),okToContact:$('#f-ok').checked}};
+    confirmations:{okToContact:$('#f-ok').checked}};
 }
 function renderBrand(){renderStages();renderTabs();renderActions();renderRows();renderMarkets();renderNeeds();renderSummary()}
 function problems(){
@@ -1174,7 +1231,7 @@ function syncNeeds(){
 }
 function renderNeeds(){
   var ids=ticked(),now=(st.needs.mode==='now');
-  if(!ids.length){$('#needs-list').innerHTML='<div class="empty">Tick actions in step 2 to see what we need.</div>';return}
+  if(!ids.length){$('#needs-list').innerHTML='<div class="empty">Tick actions in step 3 to see what we need.</div>';return}
   var h='';
   ids.forEach(function(id){
     var x=A(id);
@@ -1187,8 +1244,16 @@ document.querySelectorAll('input[name="nmode"]').forEach(function(r){r.addEventL
   st.needs.mode=r.value;$('#nd-now').classList.toggle('on',r.value==='now');$('#nd-later').classList.toggle('on',r.value==='later');syncNeeds();renderNeeds();renderSummary();
   if(r.value==='later')goTo($('#campaign'),400,'s4');
 })});
-$('#needs-go').addEventListener('click',function(){goTo($('#campaign'),0,'s4')});
+$('#needs-go').addEventListener('click',submitFlow);
 $('#needs-list').addEventListener('input',function(e){var i=e.target.closest('[data-nd]');if(!i)return;st.needs.vals[i.getAttribute('data-nd')]=i.value;renderSummary();});
+st.b.timing={mode:'',month:$('#tm-month')?$('#tm-month').value:'',year:$('#tm-year')?$('#tm-year').value:''};
+document.querySelectorAll('input[name="tmode"]').forEach(function(r){r.addEventListener('change',function(){
+  st.b.timing.mode=r.value;
+  $('#tm-now').classList.toggle('on',r.value==='now');$('#tm-undecided').classList.toggle('on',r.value==='undecided');$('#tm-scheduled').classList.toggle('on',r.value==='scheduled');
+  $('#tm-month-wrap').hidden=(r.value!=='scheduled');
+})});
+$('#tm-month').addEventListener('change',function(){st.b.timing.month=$('#tm-month').value});
+$('#tm-year').addEventListener('change',function(){st.b.timing.year=$('#tm-year').value});
 $('#next3').addEventListener('click',function(){$('#price').scrollIntoView()});
 function advance1(d){clearTimeout(goT.s1);goT.s1=setTimeout(function(){if(stepDone1())goTo($('#actions-sec'),0,'s1b')},d)}
 $('#b-stages').addEventListener('click',function(){advance1(1100)});
@@ -1274,7 +1339,6 @@ $('#lead').addEventListener('submit',function(e){
   var pr=problems();
   if(bad.length){var mb=f.elements.mobile.classList.contains('bad'),eb=f.elements.email.classList.contains('bad');s.textContent=mb?'Please add your mobile number with the country code, for example +65 9123 4567.':(eb?'Please enter a valid email address.':'Please complete the highlighted fields.');bad[0].focus();return}
   if(!$('#f-ok').checked){s.textContent='Please tick the box so we can contact you.';$('#f-ok').focus();return}
-  if(!$('#f-serious').checked){s.textContent='Please tick the investment box. We work with brands that are ready to invest.';$('#f-serious').focus();return}
   if(pr.length){s.textContent='Before sending: '+pr.join('; ')+'.';return}
   renderSummary();
   var brandName=f.elements.brand.value.trim();
@@ -1330,8 +1394,36 @@ function closeThanks(){$('#thanks').hidden=true;var b=$('#send');if(b)b.focus({p
 $('#th-close').addEventListener('click',closeThanks);
 $('#thanks').addEventListener('click',function(e){if(e.target.id==='thanks')closeThanks()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('#thanks').hidden)closeThanks()});
-$('#cur').addEventListener('change',function(){if(!progCur)st.curManual=true;renderInv()});
+$('#cur').addEventListener('change',function(){if(!progCur)st.curManual=true});
 renderBrand();
+
+/* Example prices from the pricing Google Sheet. One GET to the same Apps Script web app that receives the brief.
+   Any problem (offline, bad data, slow) is ignored and the built-in START_MKT prices stay in use. */
+function loadLivePrices(){
+  if(!LEAD_ENDPOINT||typeof fetch!=='function')return;
+  var done=false,ctl=(typeof AbortController==='function')?new AbortController():null;
+  var timer=setTimeout(function(){if(ctl)ctl.abort()},8000);
+  fetch(LEAD_ENDPOINT+(LEAD_ENDPOINT.indexOf('?')<0?'?':'&')+'action=prices',{method:'GET',signal:ctl?ctl.signal:undefined})
+    .then(function(r){return r.json()})
+    .then(function(d){
+      clearTimeout(timer);
+      if(!d||d.ok!==true||!d.prices||!d.fx)return;
+      var good={prices:{},fx:{}},n=0;
+      Object.keys(COUNTRY_CUR_LIVE).forEach(function(c){
+        var src=d.prices[c];if(!src)return;good.prices[c]={};
+        Object.keys(src).forEach(function(id){var v=+src[id];if(isFinite(v)&&v>0&&START_MKT[id]){good.prices[c][id]=v;n++}});
+      });
+      Object.keys(d.fx).forEach(function(k){var v=+d.fx[k];if(isFinite(v)&&v>0)good.fx[k]=v});
+      if(!n||!good.fx.SGD)return;
+      LIVE_PRICES=good;
+      /* refresh every price box the brand has not typed in */
+      var cur=$('#cur').value;
+      Object.keys(st.b.acts).forEach(function(id){var r=st.b.acts[id];if(r.auto)r.price=startPrice(id,cur)});
+      renderRows();renderSummary();
+    })
+    .catch(function(){clearTimeout(timer)});
+}
+loadLivePrices();
 
 </script>
 </body>
