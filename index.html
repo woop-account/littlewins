@@ -696,7 +696,7 @@ footer{padding:22px 0}
           <div>
             <label class="l" for="cur">Currency</label>
             <select id="cur" style="max-width:180px">
-              <option>USD</option><option>INR</option><option>IDR</option><option>PHP</option><option>MYR</option><option>SGD</option>
+              <option>INR</option><option>IDR</option><option>PHP</option><option>MYR</option><option>SGD</option>
             </select>
           </div>
           <div id="p-rows"></div>
@@ -705,8 +705,8 @@ footer{padding:22px 0}
               <div id="bm-cap">
                 <label class="l" for="cap">Spend cap</label>
                 <span class="hint" style="display:block;margin:-6px 0 8px">Have a budget you don&rsquo;t want us to cross?</span>
-                <div class="money"><span class="cu">USD</span><input id="cap" type="number" min="1" step="any" inputmode="decimal" placeholder="e.g. 1000"></div>
-                <label class="chk nocap"><input type="checkbox" id="nocap"> <span>No cap <i>(Always on)</i></span></label>
+                <div class="money"><span class="cu">INR</span><input id="cap" type="number" min="1" step="any" inputmode="decimal" placeholder="e.g. 1000"></div>
+                <label class="chk nocap"><input type="checkbox" id="nocap"> <span>No cap</span></label>
                 <div class="err" id="cap-err" hidden>Enter 1 or more.</div>
                 <div class="cnote" id="cap-note" hidden></div>
               </div>
@@ -1016,14 +1016,13 @@ var CLIENTS=[
 })();
 
 /* ---------- builder ---------- */
-var INV={USD:'USD 3,300',INR:'Rs. 300,000',IDR:'IDR 57 million',PHP:'PHP 190,000',MYR:'MYR 14,000',SGD:'SGD 4,300'};
+var INV={INR:'Rs. 300,000',IDR:'IDR 57 million',PHP:'PHP 190,000',MYR:'MYR 14,000',SGD:'SGD 4,300'};
 function invText(){var c=$('#cur').value;return INV[c]||INV.INR}
 // Submit my campaign brief POSTs the brief to LEAD_ENDPOINT, which must email it to LEAD_EMAIL (see the tech brief).
 // With no endpoint set (preview only), the page opens a pre-filled email to LEAD_EMAIL instead.
 var LEAD_ENDPOINT='https://script.google.com/macros/s/AKfycbyjGYix4WQUHdKCRo2nUDt9CedRAreZ0luq8ipN0_8A3zQXwCoIaVHlIfjcalr1DtBP/exec', LEAD_EMAIL='growth@woop.world', LEAD_CONTENT_TYPE='text/plain;charset=utf-8';
 var progCur=false;
 var st={tab:'deep',sort:'pop',q:'',needs:{mode:'',vals:{}},b:{stages:{'new':true,'lex':true},acts:{},market:''}};
-st.b.acts.sample={price:'',vol:'1000',auto:false};
 function ticked(){return ACTIONS.filter(function(x){return st.b.acts[x.id]}).map(function(x){return x.id})}
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
 function renderStages(){
