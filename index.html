@@ -8,6 +8,15 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 </script>
+<script>
+/* Tracking helpers: remember UTM values for this visit, and send named events to Google Tag Manager. */
+window.lwUtm=(function(){var keys=['utm_source','utm_medium','utm_campaign','utm_content','utm_term'],found={},saved={};
+try{var p=new URLSearchParams(location.search);keys.forEach(function(k){var v=p.get(k);if(v)found[k]=v.slice(0,200)});
+var s=sessionStorage.getItem('lw_utm');saved=s?JSON.parse(s):{};
+if(Object.keys(found).length){saved=found;sessionStorage.setItem('lw_utm',JSON.stringify(saved))}}catch(e){}
+return saved})();
+window.lwTrack=function(name,data){try{var o={event:name};for(var k in data)o[k]=data[k];window.dataLayer=window.dataLayer||[];window.dataLayer.push(o)}catch(e){}};
+</script>
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -1819,6 +1828,9 @@ $('#lead').addEventListener('submit',function(e){
   var subject='WOOP\u2019s Little Wins brief: '+brandName+' ('+(st.b.market||'no country')+')';
   var payload={name:f.elements.name.value.trim(),email:f.elements.email.value.trim(),mobile:mob.full.trim(),role:f.elements.role.value.trim(),heardAbout:f.elements.heard.value.trim(),preferredContact:f.elements.contactMethod.value.trim(),brand:brandName,category:$('#bi-category').value.trim(),company:clientName,submittedBy:st.brand.who,agency:st.brand.who==='agency'?$('#bi-agency').value.trim():'',notes:f.elements.notes.value.trim(),brief:st.base,campaign:campaignData(),submittedAt:new Date().toISOString(),page:location.href,termsVersion:'little-wins-terms-2026-11-23',demo:buildDemoPayload()};
   if(f.elements.hp_site&&f.elements.hp_site.value){f.hidden=true;return}
+  // Tracking: one id per brief (also sent to the ads pixel so it counts the lead once) and the UTM values of this visit.
+  payload.eventId='lw_'+Date.now()+'_'+Math.random().toString(36).slice(2,10);
+  var _u=window.lwUtm||{};['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){payload[k]=_u[k]||''});
   // Submit sends the brief to WOOP's inbox: the endpoint emails payload.subject and payload.text to LEAD_EMAIL.
   payload.to=LEAD_EMAIL;payload.subject=subject;
   payload.text=['New brief from WOOP\u2019s Little Wins','',
@@ -1846,7 +1858,7 @@ $('#lead').addEventListener('submit',function(e){
     s.textContent='Sending\u2026';$('#send').disabled=true;
     fetch(LEAD_ENDPOINT,{method:'POST',headers:{'Content-Type':LEAD_CONTENT_TYPE},body:JSON.stringify(payload)})
       .then(function(r){if(!r.ok)throw 0;return r.text()})
-      .then(function(t){var j=null;try{j=JSON.parse(t)}catch(x){}if(j&&j.ok===false)throw 0;s.textContent='';$('#send').disabled=false;openThanks(j&&j.id)})
+      .then(function(t){var j=null;try{j=JSON.parse(t)}catch(x){}if(j&&j.ok===false)throw 0;s.textContent='';$('#send').disabled=false;lwTrack('lw_lead_created',{eventId:payload.eventId});openThanks(j&&j.id)})
       .catch(function(){$('#send').disabled=false;s.textContent='We could not send your brief. Please try again, or email growth@woop.world.'});
   }else{s.textContent='';$('#toast').hidden=true;openThanks();setTimeout(mailFallback,900)}
 });
@@ -1936,5 +1948,14 @@ b.addEventListener('click',function(e){e.preventDefault();go()});
 f.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.tagName==='INPUT'&&e.target.type!=='checkbox'&&e.target.type!=='radio'){e.preventDefault();go()}});
 f.addEventListener('submit',function(e){if(!e.defaultPrevented)e.preventDefault()});
 })();</script>
+<script>
+/* Ad tracking events (sent to Google Tag Manager). Each fires once per visit. */
+(function(){var fired={};function once(k,fn){if(fired[k])return;fired[k]=1;fn()}
+function started(){once('s',function(){lwTrack('lw_brief_started')})}
+document.querySelectorAll('a[href="#step1"]').forEach(function(a){a.addEventListener('click',started)});
+var bld=document.getElementById('step1');if(bld)bld.addEventListener('click',started);
+var go=document.getElementById('needs-go');if(go)go.addEventListener('click',function(){once('r',function(){lwTrack('lw_brief_reviewed')})});
+})();
+</script>
 </body>
 </html>
