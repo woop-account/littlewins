@@ -1953,8 +1953,10 @@ f.addEventListener('submit',function(e){if(!e.defaultPrevented)e.preventDefault(
 (function(){var fired={};function once(k,fn){if(fired[k])return;fired[k]=1;fn()}
 function started(){once('s',function(){lwTrack('lw_brief_started')})}
 document.querySelectorAll('a[href="#step1"]').forEach(function(a){a.addEventListener('click',started)});
-var bld=document.getElementById('step1');if(bld)bld.addEventListener('click',started);
-var go=document.getElementById('needs-go');if(go)go.addEventListener('click',function(){once('r',function(){lwTrack('lw_brief_reviewed')})});
+/* first click or change anywhere in the brief builder (steps 1-12) */
+['step1','country-sec','objective-sec','actions-sec','timing-sec','duration-sec','volume-sec','price','budget-sec','brand-sec','needs-sec','summary-sec','campaign'].forEach(function(id){var el=document.getElementById(id);if(el){el.addEventListener('click',started);el.addEventListener('change',started)}});
+/* "Send my Actions to Moms": make sure brief_started has fired first, then brief_reviewed */
+var go=document.getElementById('needs-go');if(go)go.addEventListener('click',function(){started();once('r',function(){lwTrack('lw_brief_reviewed')})});
 })();
 </script>
 </body>
